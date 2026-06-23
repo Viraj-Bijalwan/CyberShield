@@ -22,8 +22,7 @@ A client-side security utility that dissects submitted URLs to detect phishing i
 * Homograph (Punycode) lookalike domain vectors
 
 ### 3. Password Entropy Simulator
-A cryptographic strength validator that determines the raw thermodynamic entropy of user credentials. It computes the algorithmic resistance of strings using the character-pool complexity model:
-`E = L * log2(R)` (where L is length and R is pool size), accurately calculating brute-force crack time projections.
+A cryptographic strength validator that determines the raw thermodynamic entropy of user credentials. It computes the algorithmic resistance of strings using the character-pool complexity model: E = L * log2(R) (where L is length and R is pool size), accurately calculating brute-force crack time projections.
 
 ### 4. Dark Web Breach Intelligence
 A zero-knowledge OSINT simulation that securely evaluates identifiers against historical leak databases. It utilizes client-side local string hashing to protect plaintext privacy before running lookups.
@@ -44,8 +43,6 @@ To optimize for raw execution speeds, absolute privacy, and zero server-side vul
 
 ---
 
-## Engineering & Contributions
+## Engineering & Credits
 
-* **Viraj Bijalwan (Lead Systems Architect & Core Developer):** Engineered and executed the entire end-to-end technical implementation of the CyberShield ecosystem. Architected the multi-module JavaScript engine, formulated the mathematical entropy models, implemented the TopoJSON canvas coordinate extraction matrix, and managed the continuous deployment pipeline to Vercel.
-* **Navya Adlakha (Strategic Narrative & Product Presentation):** Spearheaded the project's market positioning, authored the comprehensive technical write-up, and storyboarded the visual pacing for the final presentation framework.
-* **Prakhar Singhal (Project Contributor):** Assisted with initial cybersecurity topic research and concept validation.
+* **Viraj Bijalwan (Sole Architect & Lead Developer):** Engineered and executed the entire end-to-end technical implementation, interface design, and systems architecture of the CyberShield ecosystem from scratch. Formulated the mathematical entropy models, implemented the TopoJSON canvas coordinate extraction matrix, built the modular JavaScript logic engines, and managed the continuous deployment pipeline.
