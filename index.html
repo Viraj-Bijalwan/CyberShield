@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Your Security Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- D3 & TopoJSON for map rendering -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+</head>
+<body class="landing-body">
+    <!-- World Map Container (Fixed Background) -->
+    <div id="map-container" class="map-bg-layer">
+        <!-- The dots and arcs will be drawn here -->
+        <canvas id="world-map-canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Fixed Navigation -->
+    <nav class="premium-nav animate-fade-in">
+        <div class="premium-logo">
+            <i class="fa-solid fa-shield-halved" style="color:#4a90e2;"></i> CYBER SHIELD
+        </div>
+        <div class="premium-nav-right">
+            <a href="tools.html" class="nav-btn active">WORKSPACE</a>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun light-icon"></i>
+                <i class="fa-solid fa-moon dark-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Scrollable Content -->
+    <main class="scroll-container">
+        
+        <!-- Section 1: Hero Minimalist -->
+        <section id="section-hero" class="scroll-section">
+            <div class="landing-center animate-slide-up" style="width: 100%; height: 50vh; position: relative;">
+                <svg id="hero-svg" width="100%" height="100%" viewBox="0 0 1400 300" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                    <defs>
+                        <!-- Spotlight gradient following mouse -->
+                        <radialGradient id="revealMask" cx="50%" cy="50%" r="20%" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fff" />
+                            <stop offset="100%" stop-color="#000" />
+                        </radialGradient>
+                        <mask id="textMask">
+                            <rect x="0" y="0" width="100%" height="100%" fill="url(#revealMask)" />
+                        </mask>
+                    </defs>
+
+                    <!-- Faint base outline (animates in) -->
+                    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" 
+                        class="hero-svg-text base-stroke"
+                        textLength="1340" lengthAdjust="spacingAndGlyphs">
+                        CYBER SHIELD
+                    </text>
+
+                    <!-- Bright glowing stroke (masked by mouse position) -->
+                    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" 
+                        class="hero-svg-text hover-stroke" mask="url(#textMask)"
+                        textLength="1340" lengthAdjust="spacingAndGlyphs">
+                        CYBER SHIELD
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Section 2: Global Threats -->
+        <section id="section-threats" class="scroll-section map-trigger">
+            <div class="threats-content hidden-scroll">
+                <h2 class="threats-heading">Thousands of cyber attacks happen every second.</h2>
+                <p class="threats-sub">Check if you are safe from them.</p>
+                
+                <!-- Live stats bar -->
+                <div class="live-stats-row">
+                    <div class="stat-pill">
+                        <span class="stat-dot pulse-red"></span>
+                        <span class="stat-label">LIVE ATTACKS</span>
+                        <span class="stat-num" id="live-attack-count">2,847</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-dot pulse-orange"></span>
+                        <span class="stat-label">TOP SOURCE</span>
+                        <span class="stat-num">CHINA</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-dot pulse-blue"></span>
+                        <span class="stat-label">THREATS TODAY</span>
+                        <span class="stat-num">1.2M</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Call To Action -->
+        <section id="section-cta" class="scroll-section">
+            <div class="cta-content hidden-scroll">
+                <h2 class="cta-heading">Ready to secure your digital presence?</h2>
+                <a href="tools.html" class="btn primary-btn cta-massive-btn">ENTER WORKSPACE</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="worldmap.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

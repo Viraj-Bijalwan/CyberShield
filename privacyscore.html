@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrivacyScore | CyberShield</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Dynamic Security Tip Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="security-ticker">Tip of the hour: 2FA via SMS is vulnerable to SIM-swapping. Use an authenticator app instead.</div>
+    </div>
+
+    <nav class="navbar animate-fade-in">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> CyberShield
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="tools.html">Security Tools</a>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-sun light-icon"></i>
+            <i class="fa-solid fa-moon dark-icon"></i>
+        </button>
+    </nav>
+
+    <main style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
+        <div class="dashboard-layout">
+            <!-- Left Column: Tool -->
+            <div class="tool-card glass-panel wide-card animate-slide-up" id="privacyscore">
+                <a href="tools.html" style="color: var(--text-secondary); text-decoration: none; margin-bottom: 1rem; display: inline-block;"><i class="fa-solid fa-arrow-left"></i> Back to Tools</a>
+                <div class="tool-icon"><i class="fa-solid fa-user-shield"></i></div>
+                <h2>PrivacyScore</h2>
+                <p>Take our quick quiz to get a personal AI-generated security report.</p>
+                
+                <div id="quiz-intro">
+                    <button id="quiz-start-btn" class="btn primary-btn">Start Quiz</button>
+                </div>
+
+                <div id="quiz-container" class="hidden">
+                    <div class="quiz-progress">
+                        <div class="progress-bar" id="quiz-progress-bar"></div>
+                    </div>
+                    <h3 id="quiz-question" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Question text here?</h3>
+                    <div class="quiz-options" id="quiz-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <!-- Buttons injected via JS -->
+                    </div>
+                </div>
+
+                <div id="quiz-results" class="tool-result hidden">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;">Your Privacy Report</h3>
+                    
+                    <!-- Categorized Vector Breakdown -->
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; text-align: left;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; color: var(--text-primary);">
+                                <span><i class="fa-solid fa-id-card"></i> Identity Exposure Risk</span>
+                                <span id="score-identity">0/30</span>
+                            </div>
+                            <div class="pw-strength-meter" style="height: 10px; margin: 0; background: rgba(255,255,255,0.1);"><div class="pw-bar" id="bar-identity"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; color: var(--text-primary);">
+                                <span><i class="fa-solid fa-wifi"></i> Network & Device Hygiene</span>
+                                <span id="score-network">0/40</span>
+                            </div>
+                            <div class="pw-strength-meter" style="height: 10px; margin: 0; background: rgba(255,255,255,0.1);"><div class="pw-bar" id="bar-network"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; color: var(--text-primary);">
+                                <span><i class="fa-solid fa-key"></i> Credential Resilience</span>
+                                <span id="score-credential">0/30</span>
+                            </div>
+                            <div class="pw-strength-meter" style="height: 10px; margin: 0; background: rgba(255,255,255,0.1);"><div class="pw-bar" id="bar-credential"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Security Badge -->
+                    <div id="quiz-badge" style="display: none; text-align: center; padding: 1.5rem; background: rgba(74, 222, 128, 0.1); border: 1px solid var(--success); border-radius: 8px; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-award fa-4x" style="color: var(--success); margin-bottom: 10px;"></i>
+                        <h4 style="color: var(--success); font-size: 1.2rem; margin: 0;">Verified CyberSentry</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 5px;">You have demonstrated excellent digital hygiene.</p>
+                    </div>
+
+                    <div id="quiz-report-content" class="report-content" style="text-align: left;"></div>
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button id="quiz-retry-btn" class="btn secondary-btn">Retake Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div class="sidebar animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="terminal-log" id="ps-terminal">
+                    <div class="terminal-header"><span>survey_bot</span><span>v1.0.0</span></div>
+                    <div class="terminal-content" id="ps-terminal-content">
+                        <div class="terminal-line">[SYSTEM] Initializing assessment matrix...</div>
+                    </div>
+                </div>
+
+                <div class="how-it-works">
+                    <h3><i class="fa-solid fa-microchip"></i> Methodology</h3>
+                    <p>We calculate your overall threat profile using a weighted vector system rather than simple addition.</p>
+                    <h4>Identity Exposure Risk</h4>
+                    <p>Evaluates how much of your personal data is accessible online or stored insecurely (30% weight).</p>
+                    <h4>Network & Device Hygiene</h4>
+                    <p>Checks if your software is patched and if your connections are encrypted (40% weight).</p>
+                    <h4>Credential Resilience</h4>
+                    <p>Assesses the strength of your authentication methods, specifically password uniqueness and MFA (30% weight).</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

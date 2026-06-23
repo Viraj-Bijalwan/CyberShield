@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breach Checker | CyberShield</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Dynamic Security Tip Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="security-ticker">Tip of the hour: 2FA via SMS is vulnerable to SIM-swapping. Use an authenticator app instead.</div>
+    </div>
+
+    <nav class="navbar animate-fade-in">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> CyberShield
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="tools.html">Security Tools</a>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-sun light-icon"></i>
+            <i class="fa-solid fa-moon dark-icon"></i>
+        </button>
+    </nav>
+
+    <main style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
+        <div class="dashboard-layout">
+            <!-- Left Column: Tool -->
+            <div class="tool-card glass-panel animate-slide-up" id="breach">
+                <a href="tools.html" style="color: var(--text-secondary); text-decoration: none; margin-bottom: 1rem; display: inline-block;"><i class="fa-solid fa-arrow-left"></i> Back to Tools</a>
+                <div class="tool-icon"><i class="fa-solid fa-user-secret"></i></div>
+                <h2>Breach Checker</h2>
+                <p>Enter your email to see if it was leaked on the dark web.</p>
+                <div class="tool-input-group">
+                    <input type="email" id="bc-email" placeholder="you@example.com">
+                    <button id="bc-btn" class="btn primary-btn">Search</button>
+                </div>
+                <div id="bc-result" class="tool-result hidden">
+                    <!-- Dynamic content injected here by script.js -->
+                </div>
+                
+                <!-- Instant Triage Checklist (hidden initially) -->
+                <div id="bc-triage" style="display: none; text-align: left; margin-top: 1.5rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; border: 1px solid var(--panel-border);">
+                    <h4 style="margin-bottom: 10px; font-size: 0.9rem; color: var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i> Instant Triage Checklist</h4>
+                    <ul style="padding-left: 20px; margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+                        <li style="margin-bottom: 6px;">Change passwords on affected sites immediately.</li>
+                        <li style="margin-bottom: 6px;">Check for password reuse across other major accounts.</li>
+                        <li style="margin-bottom: 0;">Monitor financial statements for unauthorized activity.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div class="sidebar animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="terminal-log" id="bc-terminal">
+                    <div class="terminal-header"><span>osint_spider</span><span>v4.0.1</span></div>
+                    <div class="terminal-content" id="bc-terminal-content">
+                        <div class="terminal-line">[SYSTEM] Ready. Awaiting target identifier...</div>
+                    </div>
+                </div>
+
+                <div class="how-it-works">
+                    <h3><i class="fa-solid fa-microchip"></i> Methodology</h3>
+                    <p>We query your identifier against a secure aggregation of known data breaches.</p>
+                    <h4>OSINT Cross-Referencing</h4>
+                    <p>Open-Source Intelligence (OSINT) involves gathering data from public sources and dark web dumps. We safely hash your email and check for intersections.</p>
+                    <h4>Zero-Knowledge Proof</h4>
+                    <p>Your email is never stored. It is hashed locally before transmission, ensuring your plain-text data is protected.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

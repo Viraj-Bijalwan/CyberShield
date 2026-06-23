@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | CyberShield</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Dynamic Security Tip Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="security-ticker">Tip of the hour: 2FA via SMS is vulnerable to SIM-swapping. Use an authenticator app instead.</div>
+    </div>
+
+    <nav class="navbar animate-fade-in">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> CyberShield
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="tools.html">Security Tools</a>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-sun light-icon"></i>
+            <i class="fa-solid fa-moon dark-icon"></i>
+        </button>
+    </nav>
+
+    <main style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
+        <div class="dashboard-layout">
+            <!-- Left Column: Tool -->
+            <div class="tool-card glass-panel animate-slide-up" id="phishguard">
+                <a href="tools.html" style="color: var(--text-secondary); text-decoration: none; margin-bottom: 1rem; display: inline-block;"><i class="fa-solid fa-arrow-left"></i> Back to Tools</a>
+                <div class="tool-icon"><i class="fa-solid fa-link"></i></div>
+                <h2>PhishGuard</h2>
+                <p>Paste a URL to get an AI risk score and safety explanation.</p>
+                <div class="tool-input-group">
+                    <input type="url" id="url-input" placeholder="https://example.com/login">
+                    <button id="scan-btn" class="btn primary-btn">Scan</button>
+                </div>
+                <div id="phish-result" class="tool-result">
+                    <!-- Sandbox Preview -->
+                    <div class="sandbox-preview" id="phish-sandbox" style="display:none; background:rgba(0,0,0,0.4); border: 1px solid var(--panel-border); height: 160px; border-radius: 8px; margin-bottom: 1.5rem; position: relative; overflow: hidden;">
+                        <div style="background:rgba(0,0,0,0.6); padding: 6px 12px; font-size: 0.75rem; color: #aaa; border-bottom: 1px solid var(--panel-border); display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-shield-virus"></i> Isolated Sandbox Environment
+                        </div>
+                        <div style="padding: 1rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem; display: flex; flex-direction: column; justify-content: center; height: calc(100% - 30px);">
+                            <i class="fa-solid fa-spider fa-2x" style="margin-bottom: 12px; opacity: 0.5;"></i>
+                            <span id="sandbox-text">Awaiting target URL execution...</span>
+                        </div>
+                    </div>
+
+                    <div class="score-circle">
+                        <span class="score-number" id="phish-score">0</span>
+                        <span class="score-max">%</span>
+                    </div>
+                    <p id="phish-feedback" class="feedback-text">Enter a URL to begin analysis.</p>
+
+                    <!-- Risk Factor Checklist -->
+                    <div class="risk-checklist" id="phish-checklist-container" style="display: none; text-align: left; margin-top: 1.5rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; border: 1px solid var(--panel-border);">
+                        <h4 style="margin-top: 0; margin-bottom: 10px; font-size: 0.9rem; color: var(--text-primary);"><i class="fa-solid fa-list-check"></i> Risk Factor Analysis</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.85rem;" id="phish-checklist">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div class="sidebar animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="terminal-log" id="phish-terminal">
+                    <div class="terminal-header"><span>phishguard_daemon</span><span>v2.4.1</span></div>
+                    <div class="terminal-content" id="phish-terminal-content">
+                        <div class="terminal-line">[SYSTEM] Module initialized.</div>
+                        <div class="terminal-line">[SYSTEM] Waiting for URL input...</div>
+                    </div>
+                </div>
+
+                <div class="how-it-works">
+                    <h3><i class="fa-solid fa-microchip"></i> Methodology</h3>
+                    <p>PhishGuard dissects URLs without executing dangerous payloads, utilizing our headless sandbox.</p>
+                    <h4>Heuristic Parsing</h4>
+                    <p>We analyze the URI structure to detect obfuscation (e.g., nested subdomains) and compare the domain against known PhishTank signatures.</p>
+                    <h4>Homograph Detection</h4>
+                    <p>Detects punycode or Cyrillic characters intended to mimic legitimate domains visually (e.g., g00gle.com).</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
